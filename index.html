@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 7 • Unit 6: Phonetics Quest (/tʃ/ vs /dʒ/)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 45%, #ecfdf5 100%);
+      min-height: 100vh;
+    }
+    .font-game {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .phoneme-underline {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+      text-decoration-color: #4f46e5;
+      font-weight: 800;
+      color: #4338ca;
+    }
+    .card-pop {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+    }
+    .card-pop:hover {
+      transform: translateY(-2px);
+    }
+    .card-pop:active {
+      transform: scale(0.97);
+    }
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floatBounce 2.6s ease-in-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+    }
+    .speaking-pulse {
+      animation: pulseRing 1s infinite;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      width: 10px;
+      height: 10px;
+      z-index: 60;
+      pointer-events: none;
+      animation: confettiFall 2.8s linear forwards;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-40 md:pb-32 select-none">
+
+  <!-- Top Navigation & Game HUD -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-indigo-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-500 text-white flex items-center justify-center text-xl shadow-md animate-float">
+            🏫
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Grade 7 • Unit 6</span>
+              <span class="hidden sm:inline-block text-xs font-semibold text-slate-500">A Visit to a School</span>
+            </div>
+            <h1 class="font-game text-lg sm:text-xl font-bold text-slate-900 leading-tight">
+              Part A: Phonetics Quest <span class="text-indigo-600">/tʃ/ &amp; /dʒ/</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Score, Streak & Sound Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-1.5 bg-amber-100/90 border border-amber-300 px-3 py-1.5 rounded-2xl">
+            <span class="text-base">⭐</span>
+            <div>
+              <div class="text-[10px] font-bold uppercase text-amber-700 leading-none">Score</div>
+              <div id="hud-score" class="font-game text-sm sm:text-base font-bold text-amber-900 leading-tight">0</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-rose-100/90 border border-rose-300 px-3 py-1.5 rounded-2xl">
+            <span class="text-base">🔥</span>
+            <div>
+              <div class="text-[10px] font-bold uppercase text-rose-700 leading-none">Streak</div>
+              <div id="hud-streak" class="font-game text-sm sm:text-base font-bold text-rose-900 leading-tight">0</div>
+            </div>
+          </div>
+
+          <button id="btn-sfx-toggle" onclick="toggleSfx()" title="Toggle Game Sound Effects"
+            class="p-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+            <span id="sfx-icon" class="text-base">🔔</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <nav class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
+        <button onclick="switchTab('ex1')" id="tab-ex1"
+          class="tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm transition shadow-sm bg-indigo-600 text-white">
+          <span>🗂️</span>
+          <span>Ex 1: /tʃ/ vs /dʒ/</span>
+          <span id="badge-ex1" class="ml-1 text-[11px] px-1.5 py-0.5 rounded-full bg-white/25">0/24</span>
+        </button>
+
+        <button onclick="switchTab('ex2')" id="tab-ex2"
+          class="tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200">
+          <span>🎯</span>
+          <span>Ex 2: Odd One Out</span>
+          <span id="badge-ex2" class="ml-1 text-[11px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600">0/15</span>
+        </button>
+
+        <button onclick="switchTab('ex3')" id="tab-ex3"
+          class="tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200">
+          <span>🎵</span>
+          <span>Ex 3: Word Stress</span>
+          <span id="badge-ex3" class="ml-1 text-[11px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600">0/5</span>
+        </button>
+
+        <button onclick="switchTab('study')" id="tab-study"
+          class="tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span>📖</span>
+          <span>IPA &amp; Meaning Bank</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Quick Pronunciation Guide Banner (Collapsible Vietnamese Theory Tip) -->
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 mt-4">
+    <div class="bg-white/90 border border-indigo-200 rounded-2xl p-3 sm:p-4 shadow-sm">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+          <div class="flex items-center gap-2 bg-amber-50 border border-amber-300 px-3 py-1.5 rounded-xl">
+            <span class="font-game font-bold text-base text-amber-700">/tʃ/</span>
+            <span class="text-slate-700"><strong>Voiceless (Vô thanh):</strong> bật hơi như "ch", <em>không</em> rung cổ họng (<u>ch</u>icken, wa<u>tch</u>)</span>
+          </div>
+          <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-300 px-3 py-1.5 rounded-xl">
+            <span class="font-game font-bold text-base text-emerald-700">/dʒ/</span>
+            <span class="text-slate-700"><strong>Voiced (Hữu thanh):</strong> âm bật mạnh, <em>rung</em> cổ họng (<u>g</u>em, ca<u>ge</u>, sol<u>d</u>ier)</span>
+          </div>
+        </div>
+        <button onclick="toggleTheoryTip()"
+          class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shrink-0 transition">
+          <span>💡</span>
+          <span id="theory-toggle-text">Mẹo phát âm chi tiết</span>
+        </button>
+      </div>
+
+      <div id="theory-tip-drawer" class="hidden mt-3 pt-3 border-t border-indigo-100 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-600">
+        <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200">
+          <strong class="text-amber-800 block mb-1">Cách phát âm /tʃ/ (Âm vô thanh):</strong>
+          Đưa môi về phía trước và căng ra, khép hai răng, nâng đầu lưỡi chạm phía sau hàm răng trên rồi bật hơi nhẹ nhàng. Đặt tay trước miệng sẽ thấy có luồng hơi bật vào tay, cổ họng <strong>không rung</strong>. Thường gặp ở: <code>ch</code> (cheap), <code>tch</code> (watch), <code>t + ure/ual/ury</code> (future, natural, century), <code>c</code> (cello).
+        </div>
+        <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+          <strong class="text-emerald-800 block mb-1">Cách phát âm /dʒ/ (Âm hữu thanh):</strong>
+          Khẩu hình giống hệt /tʃ/ nhưng khi bật hơi thì dây thanh quản <strong>rung lên</strong> tạo âm thanh. Thường gặp ở: <code>j</code> (job), <code>g + e/i/y</code> (gem, ginger, gym), <code>dge/ge</code> (stage, village), và <code>d</code> trong <em>soldier</em> /ˈsəʊldʒə(r)/ hoặc <em>schedule</em> /ˈʃedʒuːl/.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 mt-4">
+
+    <!-- ==================== EXERCISE 1: SORTING (/tʃ/ vs /dʒ/) ==================== -->
+    <section id="view-ex1" class="space-y-4">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border border-indigo-100">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="font-game text-lg sm:text-xl font-bold text-slate-900">
+              Exercise 1: Put the words into the correct column (/tʃ/ or /dʒ/)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500">
+              1) Click any word below to hear its British English pronunciation, see IPA &amp; Vietnamese meaning. 2) Click <strong>/tʃ/ Voiceless</strong> or <strong>/dʒ/ Voiced</strong> (or drag &amp; drop) to sort!
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="autoSortHintEx1()"
+              class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs transition">
+              ✨ Smart Hint
+            </button>
+            <button onclick="resetEx1()"
+              class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+              🔄 Reset Ex 1
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div id="ex1-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-amber-400 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Active Selected Word Action Bar for Ex 1 -->
+        <div id="ex1-active-controls" class="mt-4 p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-indigo-50 via-amber-50 to-emerald-50 border-2 border-dashed border-indigo-300 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">👆</span>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wide text-indigo-600">Selected Word to Sort</div>
+              <div id="ex1-selected-label" class="font-game text-xl font-bold text-slate-900">
+                Choose a word from the pool below
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 w-full sm:w-auto">
+            <button onclick="sortSelectedWord('/tʃ/')"
+              class="flex-1 sm:flex-initial px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-game font-bold text-base shadow-md shadow-amber-200 transition flex items-center justify-center gap-2">
+              <span>Put in /tʃ/</span>
+              <span class="text-xs bg-white/25 px-2 py-0.5 rounded-lg">Voiceless</span>
+            </button>
+            <button onclick="sortSelectedWord('/dʒ/')"
+              class="flex-1 sm:flex-initial px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-game font-bold text-base shadow-md shadow-emerald-200 transition flex items-center justify-center gap-2">
+              <span>Put in /dʒ/</span>
+              <span class="text-xs bg-white/25 px-2 py-0.5 rounded-lg">Voiced</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Unsorted Word Pool -->
+        <div class="mt-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Word Bank (<span id="ex1-remaining-count">24</span> words remaining)
+            </span>
+            <span id="ex1-feedback-msg" class="text-xs font-bold text-emerald-600"></span>
+          </div>
+          <div id="ex1-word-pool" class="flex flex-wrap gap-2 min-h-[76px] p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Sorting Buckets (/tʃ/ and /dʒ/) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Column /tʃ/ -->
+        <div id="bucket-tch"
+          ondragover="event.preventDefault()"
+          ondrop="handleDropEx1(event, '/tʃ/')"
+          onclick="if(ex1SelectedWord) sortSelectedWord('/tʃ/')"
+          class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-amber-300 hover:border-amber-400 transition cursor-pointer">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-amber-100">
+            <div class="flex items-center gap-2.5">
+              <span class="w-11 h-11 rounded-2xl bg-amber-500 text-white font-game font-bold text-xl flex items-center justify-center shadow-sm">
+                /tʃ/
+              </span>
+              <div>
+                <h3 class="font-game font-bold text-lg text-amber-900">Voiceless /tʃ/</h3>
+                <p class="text-xs text-amber-700">Click or drop /tʃ/ words here</p>
+              </div>
+            </div>
+            <span id="count-tch" class="font-game font-bold text-sm px-3 py-1 rounded-full bg-amber-100 text-amber-800">
+              0 / 12
+            </span>
+          </div>
+          <div id="list-tch" class="flex flex-wrap gap-2 min-h-[120px] content-start">
+            <!-- Sorted /tʃ/ chips -->
+          </div>
+        </div>
+
+        <!-- Column /dʒ/ -->
+        <div id="bucket-dzh"
+          ondragover="event.preventDefault()"
+          ondrop="handleDropEx1(event, '/dʒ/')"
+          onclick="if(ex1SelectedWord) sortSelectedWord('/dʒ/')"
+          class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-emerald-300 hover:border-emerald-400 transition cursor-pointer">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-emerald-100">
+            <div class="flex items-center gap-2.5">
+              <span class="w-11 h-11 rounded-2xl bg-emerald-500 text-white font-game font-bold text-xl flex items-center justify-center shadow-sm">
+                /dʒ/
+              </span>
+              <div>
+                <h3 class="font-game font-bold text-lg text-emerald-900">Voiced /dʒ/</h3>
+                <p class="text-xs text-emerald-700">Click or drop /dʒ/ words here</p>
+              </div>
+            </div>
+            <span id="count-dzh" class="font-game font-bold text-sm px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+              0 / 12
+            </span>
+          </div>
+          <div id="list-dzh" class="flex flex-wrap gap-2 min-h-[120px] content-start">
+            <!-- Sorted /dʒ/ chips -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXERCISE 2: ODD ONE OUT ==================== -->
+    <section id="view-ex2" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-indigo-100">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-game text-lg sm:text-xl font-bold text-slate-900">
+              Exercise 2: Different Pronunciation (Odd One Out — 15 Questions)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Click any word's <span class="text-indigo-600 font-bold">🔊 Word / IPA</span> area to hear audio &amp; inspect IPA + Vietnamese meaning, then click <span class="text-emerald-600 font-bold">Choose A/B/C/D</span> to submit!
+            </p>
+          </div>
+          <button onclick="resetEx2()"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+            🔄 Reset Ex 2
+          </button>
+        </div>
+
+        <div id="ex2-questions-container" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXERCISE 3: WORD STRESS ==================== -->
+    <section id="view-ex3" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-indigo-100">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-game text-lg sm:text-xl font-bold text-slate-900">
+              Exercise 3: Different Stress Pattern (Further Practice — 5 Questions)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Click any word to listen to its stress rhythm, see its IPA &amp; Vietnamese meaning, then choose the word whose primary stress is on a different syllable!
+            </p>
+          </div>
+          <button onclick="resetEx3()"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+            🔄 Reset Ex 3
+          </button>
+        </div>
+
+        <div id="ex3-questions-container" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDY DICTIONARY BANK ==================== -->
+    <section id="view-study" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-emerald-100">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-game text-lg sm:text-xl font-bold text-slate-900">
+              📖 Complete Unit 6 Phonetics Word Bank (IPA + Audio + Vietnamese Meaning)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Tap any word card to hear British English pronunciation, check its IPA transcription, and read its Vietnamese meaning.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="study-search" type="text" oninput="renderStudyBank()" placeholder="Search word or nghĩa..."
+              class="px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 w-full sm:w-56" />
+          </div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button onclick="setStudyFilter('all')" id="filter-all"
+            class="study-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs">
+            All Words
+          </button>
+          <button onclick="setStudyFilter('/tʃ/')" id="filter-/tʃ/"
+            class="study-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+            /tʃ/ Voiceless Sound
+          </button>
+          <button onclick="setStudyFilter('/dʒ/')" id="filter-/dʒ/"
+            class="study-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+            /dʒ/ Voiced Sound
+          </button>
+          <button onclick="setStudyFilter('other')" id="filter-other"
+            class="study-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+            Distractors (/k/, /ɡ/, /ʃ/, /s/, /t/) &amp; Stress
+          </button>
+        </div>
+
+        <div id="study-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== STICKY LIVE WORD INSPECTOR DOCK ==================== -->
+  <div id="word-inspector-dock"
+    class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t-2 border-indigo-400 shadow-[0_-8px_25px_-5px_rgba(0,0,0,0.12)] transition-all">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-4">
+        
+        <!-- Left: Word + IPA + Phoneme Badge + Vietnamese Meaning -->
+        <div class="flex items-center gap-3">
+          <button id="inspector-speak-btn" onclick="speakCurrentWord(1.0)"
+            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-500 hover:from-indigo-700 hover:to-violet-600 text-white flex items-center justify-center text-xl shadow-md shrink-0 transition active:scale-95"
+            title="Listen to Pronunciation">
+            🔊
+          </button>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="inspector-word" class="font-game text-xl sm:text-2xl font-bold text-slate-900">
+                soldier
+              </span>
+              <span id="inspector-ipa" class="font-mono text-sm sm:text-base font-bold px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 border border-indigo-200">
+                /ˈsəʊldʒə(r)/
+              </span>
+              <span id="inspector-sound-tag" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                /dʒ/ voiced
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5 mt-0.5 text-sm sm:text-base">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Nghĩa:</span>
+              <span id="inspector-vn" class="font-semibold text-rose-600">
+                người lính
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Normal Speed & Slow Speed (0.6x) -->
+        <div class="flex items-center justify-between sm:justify-end gap-2">
+          <button onclick="speakCurrentWord(1.0)"
+            class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+            <span>🔊</span>
+            <span>Normal</span>
+          </button>
+          <button onclick="speakCurrentWord(0.6)"
+            class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+            <span>🐢</span>
+            <span>Slow (0.6x)</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Celebration Modal -->
+  <div id="celebration-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border-2 border-indigo-300">
+      <div class="text-5xl mb-3">🏆🎉</div>
+      <h3 id="modal-title" class="font-game text-2xl font-bold text-slate-900 mb-1">Awesome Job!</h3>
+      <p id="modal-body" class="text-sm text-slate-600 mb-5">You completed this section!</p>
+      <button onclick="closeCelebrationModal()"
+        class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-500 text-white font-game font-bold text-base shadow-md hover:opacity-95 transition">
+        Continue Playing 🚀
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE PHONETICS & VIETNAMESE DICTIONARY (ALL UNIT 6 PART A WORDS)
+    // =========================================================================
+    const WORD_DICT = {
+      // --- Exercise 1 Words (24 words: 12 /tʃ/ and 12 /dʒ/) ---
+      "soldier":   { ipa: "/ˈsəʊldʒə(r)/", sound: "/dʒ/", vn: "người lính, chiến sĩ",            underline: "d" },
+      "chicken":   { ipa: "/ˈtʃɪkɪn/",     sound: "/tʃ/", vn: "con gà, thịt gà",                 underline: "ch" },
+      "schedule":  { ipa: "/ˈʃedjuːl/",    sound: "/dʒ/", vn: "thời khóa biểu, lịch trình (US: /ˈskedʒuːl/)", underline: "d" },
+      "question":  { ipa: "/ˈkwestʃən/",   sound: "/tʃ/", vn: "câu hỏi",                         underline: "t" },
+      "future":    { ipa: "/ˈfjuːtʃə(r)/", sound: "/tʃ/", vn: "tương lai",                       underline: "t" },
+      "cage":      { ipa: "/keɪdʒ/",       sound: "/dʒ/", vn: "cái lồng, chuồng",                underline: "g" },
+      "culture":   { ipa: "/ˈkʌltʃə(r)/",  sound: "/tʃ/", vn: "văn hóa",                         underline: "t" },
+      "stage":     { ipa: "/steɪdʒ/",      sound: "/dʒ/", vn: "sân khấu, giai đoạn",             underline: "g" },
+      "cheap":     { ipa: "/tʃiːp/",       sound: "/tʃ/", vn: "rẻ tiền",                         underline: "ch" },
+      "village":   { ipa: "/ˈvɪlɪdʒ/",     sound: "/dʒ/", vn: "ngôi làng",                       underline: "g" },
+      "cottage":   { ipa: "/ˈkɒtɪdʒ/",     sound: "/dʒ/", vn: "nhà tranh, nhà nhỏ ở quê",        underline: "g" },
+      "Chinese":   { ipa: "/ˌtʃaɪˈniːz/",  sound: "/tʃ/", vn: "người Trung Quốc, tiếng Trung",   underline: "Ch" },
+      "gem":       { ipa: "/dʒem/",        sound: "/dʒ/", vn: "viên ngọc, đá quý",               underline: "g" },
+      "natural":   { ipa: "/ˈnætʃrəl/",    sound: "/tʃ/", vn: "tự nhiên, thuộc về thiên nhiên",  underline: "t" },
+      "gentle":    { ipa: "/ˈdʒentl/",     sound: "/dʒ/", vn: "dịu dàng, nhẹ nhàng",             underline: "g" },
+      "child":     { ipa: "/tʃaɪld/",      sound: "/tʃ/", vn: "đứa trẻ, trẻ em",                 underline: "ch" },
+      "ginger":    { ipa: "/ˈdʒɪndʒə(r)/", sound: "/dʒ/", vn: "củ gừng",                         underline: "g" },
+      "ginseng":   { ipa: "/ˈdʒɪnseŋ/",    sound: "/dʒ/", vn: "nhân sâm",                        underline: "g" },
+      "cello":     { ipa: "/ˈtʃeləʊ/",     sound: "/tʃ/", vn: "đàn vi-ô-lông-xen",               underline: "c" },
+      "gigantic":  { ipa: "/dʒaɪˈɡæntɪk/", sound: "/dʒ/", vn: "khổng lồ, to lớn",                underline: "g" },
+      "furniture": { ipa: "/ˈfɜːnɪtʃə(r)/",sound: "/tʃ/", vn: "đồ đạc, nội thất",                underline: "t" },
+      "gymnastic": { ipa: "/dʒɪmˈnæstɪk/", sound: "/dʒ/", vn: "thuộc thể dục dụng cụ",           underline: "g" },
+      "century":   { ipa: "/ˈsentʃəri/",   sound: "/tʃ/", vn: "thế kỷ",                          underline: "t" },
+      "watch":     { ipa: "/wɒtʃ/",        sound: "/tʃ/", vn: "đồng hồ đeo tay, xem",            underline: "tch" },
+
+      // --- Exercise 2 Additional Words ---
+      "choose":    { ipa: "/tʃuːz/",       sound: "/tʃ/", vn: "chọn lựa",                        underline: "ch" },
+      "check":     { ipa: "/tʃek/",        sound: "/tʃ/", vn: "kiểm tra",                        underline: "ch" },
+      "chord":     { ipa: "/kɔːd/",        sound: "/k/",  vn: "hợp âm, dây cung",                underline: "ch" },
+      "school":    { ipa: "/skuːl/",       sound: "/k/",  vn: "trường học",                      underline: "ch" },
+      "scholar":   { ipa: "/ˈskɒlə(r)/",   sound: "/k/",  vn: "học giả",                         underline: "ch" },
+      "character": { ipa: "/ˈkærəktə(r)/", sound: "/k/",  vn: "nhân vật, tính cách",             underline: "ch" },
+      "cheese":    { ipa: "/tʃiːz/",       sound: "/tʃ/", vn: "phô mai",                         underline: "ch" },
+      "each":      { ipa: "/iːtʃ/",        sound: "/tʃ/", vn: "mỗi, từng",                       underline: "ch" },
+      "much":      { ipa: "/mʌtʃ/",        sound: "/tʃ/", vn: "nhiều",                           underline: "ch" },
+      "children":  { ipa: "/ˈtʃɪldrən/",   sound: "/tʃ/", vn: "trẻ em, các con",                 underline: "ch" },
+      "chorus":    { ipa: "/ˈkɔːrəs/",     sound: "/k/",  vn: "điệp khúc, dàn đồng ca",          underline: "ch" },
+      "gift":      { ipa: "/ɡɪft/",        sound: "/ɡ/",  vn: "món quà, năng khiếu",            underline: "g" },
+      "gene":      { ipa: "/dʒiːn/",       sound: "/dʒ/", vn: "gen (di truyền)",                 underline: "g" },
+      "job":       { ipa: "/dʒɒb/",        sound: "/dʒ/", vn: "nghề nghiệp, công việc",          underline: "j" },
+      "jacket":    { ipa: "/ˈdʒækɪt/",     sound: "/dʒ/", vn: "áo khoác ngắn",                   underline: "j" },
+      "general":   { ipa: "/ˈdʒenrəl/",    sound: "/dʒ/", vn: "chung chung, tổng quát",          underline: "g" },
+      "gaming":    { ipa: "/ˈɡeɪmɪŋ/",     sound: "/ɡ/",  vn: "việc chơi trò chơi điện tử",     underline: "g" },
+      "geography": { ipa: "/dʒiˈɒɡrəfi/",  sound: "/dʒ/", vn: "môn Địa lý",                      underline: "g" },
+      "search":    { ipa: "/sɜːtʃ/",       sound: "/tʃ/", vn: "tìm kiếm",                        underline: "ch" },
+      "sandwich":  { ipa: "/ˈsænwɪtʃ/",    sound: "/tʃ/", vn: "bánh mì kẹp",                     underline: "ch" },
+      "cherry":    { ipa: "/ˈtʃeri/",      sound: "/tʃ/", vn: "quả anh đào",                     underline: "ch" },
+      "lecture":   { ipa: "/ˈlektʃə(r)/",  sound: "/tʃ/", vn: "bài giảng",                       underline: "t" },
+      "chapter":   { ipa: "/ˈtʃæptə(r)/",  sound: "/tʃ/", vn: "chương (sách)",                   underline: "ch" },
+      "kitchen":   { ipa: "/ˈkɪtʃɪn/",     sound: "/tʃ/", vn: "nhà bếp",                         underline: "ch" },
+      "gone":      { ipa: "/ɡɒn/",         sound: "/ɡ/",  vn: "đã đi (quá khứ phân từ của go)",  underline: "g" },
+      "join":      { ipa: "/dʒɔɪn/",       sound: "/dʒ/", vn: "tham gia",                        underline: "j" },
+      "joke":      { ipa: "/dʒəʊk/",       sound: "/dʒ/", vn: "trò đùa, lời nói đùa",            underline: "j" },
+      "enjoy":     { ipa: "/ɪnˈdʒɔɪ/",     sound: "/dʒ/", vn: "thích thú, tận hưởng",            underline: "j" },
+      "subject":   { ipa: "/ˈsʌbdʒɪkt/",   sound: "/dʒ/", vn: "môn học, chủ đề",                 underline: "j" },
+      "engage":    { ipa: "/ɪnˈɡeɪdʒ/",    sound: "/dʒ/", vn: "tham gia, thu hút",               underline: "g" },
+      "gorgeous":  { ipa: "/ˈɡɔːdʒəs/",    sound: "/ɡ/",  vn: "lộng lẫy, tuyệt đẹp",             underline: "g" },
+      "touch":     { ipa: "/tʌtʃ/",        sound: "/tʃ/", vn: "chạm vào",                        underline: "ch" },
+      "which":     { ipa: "/wɪtʃ/",        sound: "/tʃ/", vn: "cái nào, người nào",              underline: "ch" },
+      "stomach":   { ipa: "/ˈstʌmək/",     sound: "/k/",  vn: "dạ dày, bụng",                    underline: "ch" },
+      "lunch":     { ipa: "/lʌntʃ/",       sound: "/tʃ/", vn: "bữa trưa",                        underline: "ch" },
+      "picture":   { ipa: "/ˈpɪktʃə(r)/",  sound: "/tʃ/", vn: "bức tranh, bức ảnh",              underline: "t" },
+      "city":      { ipa: "/ˈsɪti/",       sound: "/s/",  vn: "thành phố",                       underline: "c" },
+      "guess":     { ipa: "/ɡes/",         sound: "/ɡ/",  vn: "đoán",                            underline: "g" },
+      "gym":       { ipa: "/dʒɪm/",        sound: "/dʒ/", vn: "phòng tập thể dục",               underline: "g" },
+      "energy":    { ipa: "/ˈenədʒi/",     sound: "/dʒ/", vn: "năng lượng",                      underline: "g" },
+      "college":   { ipa: "/ˈkɒlɪdʒ/",     sound: "/dʒ/", vn: "trường cao đẳng, đại học",        underline: "g" },
+      "creature":  { ipa: "/ˈkriːtʃə(r)/", sound: "/tʃ/", vn: "sinh vật",                        underline: "t" },
+      "nation":    { ipa: "/ˈneɪʃn/",      sound: "/ʃ/",  vn: "quốc gia, dân tộc",               underline: "t" },
+      "potential": { ipa: "/pəˈtenʃl/",    sound: "/ʃ/",  vn: "tiềm năng",                       underline: "t" },
+      "ambitious": { ipa: "/æmˈbɪʃəs/",    sound: "/ʃ/",  vn: "đầy tham vọng",                   underline: "t" },
+      "language":  { ipa: "/ˈlæŋɡwɪdʒ/",   sound: "/dʒ/", vn: "ngôn ngữ",                        underline: "g" },
+      "foggy":     { ipa: "/ˈfɒɡi/",       sound: "/ɡ/",  vn: "có sương mù",                     underline: "gg" },
+      "arrange":   { ipa: "/əˈreɪndʒ/",    sound: "/dʒ/", vn: "sắp xếp",                         underline: "g" },
+      "damage":    { ipa: "/ˈdæmɪdʒ/",     sound: "/dʒ/", vn: "thiệt hại, làm hư hại",           underline: "g" },
+      "adventure": { ipa: "/ədˈventʃə(r)/",sound: "/tʃ/", vn: "cuộc phiêu lưu",                  underline: "t" },
+      "letter":    { ipa: "/ˈletə(r)/",    sound: "/t/",  vn: "lá thư, chữ cái",                 underline: "tt" },
+
+      // --- Exercise 3 Words (Word Stress) ---
+      "cultural":   { ipa: "/ˈkʌltʃərəl/",   sound: "1st stress", vn: "thuộc về văn hóa",      syllables: "CUL-tur-al" },
+      "engineer":   { ipa: "/ˌendʒɪˈnɪə(r)/",sound: "3rd stress", vn: "kỹ sư",                 syllables: "en-gi-NEER" },
+      "challenge":  { ipa: "/ˈtʃælɪndʒ/",    sound: "1st stress", vn: "thử thách",             syllables: "CHAL-lenge" },
+      "beautiful":  { ipa: "/ˈbjuːtɪfl/",    sound: "1st stress", vn: "xinh đẹp",              syllables: "BEAU-ti-ful" },
+
+      "Saturday":   { ipa: "/ˈsætədeɪ/",     sound: "1st stress", vn: "thứ Bảy",               syllables: "SAT-ur-day" },
+      "January":    { ipa: "/ˈdʒænjuəri/",   sound: "1st stress", vn: "tháng Một",             syllables: "JAN-u-ar-y" },
+      "condition":  { ipa: "/kənˈdɪʃn/",     sound: "2nd stress", vn: "điều kiện, tình trạng", syllables: "con-DI-tion" },
+      "cinema":     { ipa: "/ˈsɪnəmə/",      sound: "1st stress", vn: "rạp chiếu phim",        syllables: "CIN-e-ma" },
+
+      "unite":      { ipa: "/juˈnaɪt/",      sound: "2nd stress", vn: "đoàn kết, hợp nhất",    syllables: "u-NITE" },
+      "person":     { ipa: "/ˈpɜːsn/",       sound: "1st stress", vn: "con người, cá nhân",    syllables: "PER-son" },
+      "symbol":     { ipa: "/ˈsɪmbl/",       sound: "1st stress", vn: "biểu tượng",            syllables: "SYM-bol" },
+      "relic":      { ipa: "/ˈrelɪk/",       sound: "1st stress", vn: "di tích",               syllables: "REL-ic" },
+
+      "Literature": { ipa: "/ˈlɪtrətʃə(r)/", sound: "1st stress", vn: "môn Ngữ văn",           syllables: "LIT-er-a-ture" },
+      "consider":   { ipa: "/kənˈsɪdə(r)/",  sound: "2nd stress", vn: "cân nhắc, xem xét",     syllables: "con-SID-er" },
+
+      "Temple":     { ipa: "/ˈtempl/",       sound: "1st stress", vn: "đền, miếu (Văn Miếu)",  syllables: "TEM-ple" },
+      "regard":     { ipa: "/rɪˈɡɑːd/",      sound: "2nd stress", vn: "coi như, xem như",      syllables: "re-GARD" },
+      "precious":   { ipa: "/ˈpreʃəs/",      sound: "1st stress", vn: "quý giá",               syllables: "PRE-cious" },
+      "centre":     { ipa: "/ˈsentə(r)/",    sound: "1st stress", vn: "trung tâm",             syllables: "CEN-tre" }
+    };
+
+    // Helper lookup (case-insensitive)
+    function getWordInfo(rawWord) {
+      if (WORD_DICT[rawWord]) return { key: rawWord, ...WORD_DICT[rawWord] };
+      const lower = rawWord.toLowerCase().trim();
+      const foundKey = Object.keys(WORD_DICT).find(k => k.toLowerCase() === lower);
+      if (foundKey) return { key: foundKey, ...WORD_DICT[foundKey] };
+      return null;
+    }
+
+    // =========================================================================
+    // 2. EXERCISE DATA DEFINITIONS (EXACT FROM UNIT 6 PART II - A. PHONETIC)
+    // =========================================================================
+    const EX1_WORDS = [
+      "soldier", "chicken", "schedule", "question", "future", "cage",
+      "culture", "stage", "cheap", "village", "cottage", "Chinese",
+      "gem", "natural", "gentle", "child", "ginger", "ginseng",
+      "cello", "gigantic", "furniture", "gymnastic", "century", "watch"
+    ];
+
+    const EX2_QUESTIONS = [
+      {
+        id: 1,
+        options: [
+          { label: "A", word: "choose", part: "ch", ipa: "/tʃuːz/" },
+          { label: "B", word: "check",  part: "ch", ipa: "/tʃek/" },
+          { label: "C", word: "chord",  part: "ch", ipa: "/kɔːd/" },
+          { label: "D", word: "cheap",  part: "ch", ipa: "/tʃiːp/" }
+        ],
+        answer: "C",
+        explanation: "C. chord phát âm là /k/, trong khi A, B, D phát âm là /tʃ/."
+      },
+      {
+        id: 2,
+        options: [
+          { label: "A", word: "school",    part: "ch", ipa: "/skuːl/" },
+          { label: "B", word: "scholar",   part: "ch", ipa: "/ˈskɒlə(r)/" },
+          { label: "C", word: "character", part: "ch", ipa: "/ˈkærəktə(r)/" },
+          { label: "D", word: "cheese",    part: "ch", ipa: "/tʃiːz/" }
+        ],
+        answer: "D",
+        explanation: "D. cheese phát âm là /tʃ/, trong khi A, B, C phát âm là /k/."
+      },
+      {
+        id: 3,
+        options: [
+          { label: "A", word: "each",     part: "ch", ipa: "/iːtʃ/" },
+          { label: "B", word: "much",     part: "ch", ipa: "/mʌtʃ/" },
+          { label: "C", word: "children", part: "ch", ipa: "/ˈtʃɪldrən/" },
+          { label: "D", word: "chorus",   part: "ch", ipa: "/ˈkɔːrəs/" }
+        ],
+        answer: "D",
+        explanation: "D. chorus phát âm là /k/, trong khi A, B, C phát âm là /tʃ/."
+      },
+      {
+        id: 4,
+        options: [
+          { label: "A", word: "gift",   part: "g", ipa: "/ɡɪft/" },
+          { label: "B", word: "gene",   part: "g", ipa: "/dʒiːn/" },
+          { label: "C", word: "job",    part: "j", ipa: "/dʒɒb/" },
+          { label: "D", word: "jacket", part: "j", ipa: "/ˈdʒækɪt/" }
+        ],
+        answer: "A",
+        explanation: "A. gift phát âm là /ɡ/, trong khi B, C, D phát âm là /dʒ/."
+      },
+      {
+        id: 5,
+        options: [
+          { label: "A", word: "general",   part: "g", ipa: "/ˈdʒenrəl/" },
+          { label: "B", word: "gaming",    part: "g", ipa: "/ˈɡeɪmɪŋ/" },
+          { label: "C", word: "gentle",    part: "g", ipa: "/ˈdʒentl/" },
+          { label: "D", word: "geography", part: "g", ipa: "/dʒiˈɒɡrəfi/" }
+        ],
+        answer: "B",
+        explanation: "B. gaming phát âm là /ɡ/, trong khi A, C, D phát âm là /dʒ/."
+      },
+      {
+        id: 6,
+        options: [
+          { label: "A", word: "search",    part: "ch", ipa: "/sɜːtʃ/" },
+          { label: "B", word: "sandwich",  part: "ch", ipa: "/ˈsænwɪtʃ/" },
+          { label: "C", word: "cherry",    part: "ch", ipa: "/ˈtʃeri/" },
+          { label: "D", word: "character", part: "ch", ipa: "/ˈkærəktə(r)/" }
+        ],
+        answer: "D",
+        explanation: "D. character phát âm là /k/, trong khi A, B, C phát âm là /tʃ/."
+      },
+      {
+        id: 7,
+        options: [
+          { label: "A", word: "lecture", part: "t",  ipa: "/ˈlektʃə(r)/" },
+          { label: "B", word: "chapter", part: "ch", ipa: "/ˈtʃæptə(r)/" },
+          { label: "C", word: "kitchen", part: "ch", ipa: "/ˈkɪtʃɪn/" },
+          { label: "D", word: "natural", part: "t",  ipa: "/ˈnætʃrəl/" }
+        ],
+        answer: "D",
+        explanation: "Lưu ý thú vị: Trong tiếng Anh chuẩn, cả 4 từ đều chứa âm /tʃ/ (lecture /ˈlektʃə/, chapter /ˈtʃæptə/, kitchen /ˈkɪtʃɪn/, natural /ˈnætʃrəl/). Trong bộ đề lớp 7 gốc, đáp án quy ước là D (hoặc A) do cách đọc lướt /tʃərəl/ ở một số biến thể."
+      },
+      {
+        id: 8,
+        options: [
+          { label: "A", word: "gone",   part: "g", ipa: "/ɡɒn/" },
+          { label: "B", word: "join",   part: "j", ipa: "/dʒɔɪn/" },
+          { label: "C", word: "joke",   part: "j", ipa: "/dʒəʊk/" },
+          { label: "D", word: "gentle", part: "g", ipa: "/ˈdʒentl/" }
+        ],
+        answer: "A",
+        explanation: "A. gone phát âm là /ɡ/, trong khi B, C, D phát âm là /dʒ/."
+      },
+      {
+        id: 9,
+        options: [
+          { label: "A", word: "enjoy",    part: "j", ipa: "/ɪnˈdʒɔɪ/" },
+          { label: "B", word: "subject",  part: "j", ipa: "/ˈsʌbdʒɪkt/" },
+          { label: "C", word: "engage",   part: "g", ipa: "/ɪnˈɡeɪdʒ/" },
+          { label: "D", word: "gorgeous", part: "g", ipa: "/ˈɡɔːdʒəs/" }
+        ],
+        answer: "D",
+        explanation: "D. gorgeous có chữ 'g' đầu tiên phát âm là /ɡ/, trong khi phần gạch chân ở A (enjoy), B (subject), C (engage) phát âm là /dʒ/."
+      },
+      {
+        id: 10,
+        options: [
+          { label: "A", word: "touch",   part: "ch", ipa: "/tʌtʃ/" },
+          { label: "B", word: "which",   part: "ch", ipa: "/wɪtʃ/" },
+          { label: "C", word: "stomach", part: "ch", ipa: "/ˈstʌmək/" },
+          { label: "D", word: "lunch",   part: "ch", ipa: "/lʌntʃ/" }
+        ],
+        answer: "C",
+        explanation: "C. stomach phát âm là /k/, trong khi A, B, D phát âm là /tʃ/."
+      },
+      {
+        id: 11,
+        options: [
+          { label: "A", word: "picture",  part: "t", ipa: "/ˈpɪktʃə(r)/" },
+          { label: "B", word: "city",     part: "c", ipa: "/ˈsɪti/" },
+          { label: "C", word: "future",   part: "t", ipa: "/ˈfjuːtʃə(r)/" },
+          { label: "D", word: "question", part: "t", ipa: "/ˈkwestʃən/" }
+        ],
+        answer: "B",
+        explanation: "B. city có chữ 'c' phát âm là /s/, trong khi chữ 't' ở A, C, D đều phát âm là /tʃ/."
+      },
+      {
+        id: 12,
+        options: [
+          { label: "A", word: "guess",   part: "g", ipa: "/ɡes/" },
+          { label: "B", word: "gym",     part: "g", ipa: "/dʒɪm/" },
+          { label: "C", word: "energy",  part: "g", ipa: "/ˈenədʒi/" },
+          { label: "D", word: "college", part: "g", ipa: "/ˈkɒlɪdʒ/" }
+        ],
+        answer: "A",
+        explanation: "A. guess phát âm là /ɡ/, trong khi B, C, D phát âm là /dʒ/."
+      },
+      {
+        id: 13,
+        options: [
+          { label: "A", word: "creature",  part: "t", ipa: "/ˈkriːtʃə(r)/" },
+          { label: "B", word: "nation",    part: "t", ipa: "/ˈneɪʃn/" },
+          { label: "C", word: "potential", part: "t", ipa: "/pəˈtenʃl/" },
+          { label: "D", word: "ambitious", part: "t", ipa: "/æmˈbɪʃəs/" }
+        ],
+        answer: "A",
+        explanation: "A. creature phát âm là /tʃ/, trong khi B, C, D phát âm là /ʃ/."
+      },
+      {
+        id: 14,
+        options: [
+          { label: "A", word: "language", part: "g",  ipa: "/ˈlæŋɡwɪdʒ/" },
+          { label: "B", word: "foggy",    part: "gg", ipa: "/ˈfɒɡi/" },
+          { label: "C", word: "arrange",  part: "g",  ipa: "/əˈreɪndʒ/" },
+          { label: "D", word: "damage",   part: "g",  ipa: "/ˈdæmɪdʒ/" }
+        ],
+        answer: "B",
+        explanation: "B. foggy phát âm là /ɡ/, trong khi A, C, D phát âm là /dʒ/."
+      },
+      {
+        id: 15,
+        options: [
+          { label: "A", word: "century",   part: "t",  ipa: "/ˈsentʃəri/" },
+          { label: "B", word: "culture",   part: "t",  ipa: "/ˈkʌltʃə(r)/" },
+          { label: "C", word: "adventure", part: "t",  ipa: "/ədˈventʃə(r)/" },
+          { label: "D", word: "letter",    part: "tt", ipa: "/ˈletə(r)/" }
+        ],
+        answer: "D",
+        explanation: "D. letter phát âm là /t/, trong khi A, B, C phát âm là /tʃ/."
+      }
+    ];
+
+    const EX3_QUESTIONS = [
+      {
+        id: 1,
+        options: [
+          { label: "A", word: "cultural",  stress: "1st", syllables: "CUL-tur-al" },
+          { label: "B", word: "engineer",  stress: "3rd", syllables: "en-gi-NEER" },
+          { label: "C", word: "challenge", stress: "1st", syllables: "CHAL-lenge" },
+          { label: "D", word: "beautiful", stress: "1st", syllables: "BEAU-ti-ful" }
+        ],
+        answer: "B",
+        explanation: "B. engineer nhấn âm tiết thứ 3 (/ˌendʒɪˈnɪə(r)/), các từ A, C, D nhấn âm 1."
+      },
+      {
+        id: 2,
+        options: [
+          { label: "A", word: "Saturday",  stress: "1st", syllables: "SAT-ur-day" },
+          { label: "B", word: "January",   stress: "1st", syllables: "JAN-u-ar-y" },
+          { label: "C", word: "condition", stress: "2nd", syllables: "con-DI-tion" },
+          { label: "D", word: "cinema",    stress: "1st", syllables: "CIN-e-ma" }
+        ],
+        answer: "C",
+        explanation: "C. condition nhấn âm tiết thứ 2 (/kənˈdɪʃn/), các từ A, B, D nhấn âm 1."
+      },
+      {
+        id: 3,
+        options: [
+          { label: "A", word: "unite",  stress: "2nd", syllables: "u-NITE" },
+          { label: "B", word: "person", stress: "1st", syllables: "PER-son" },
+          { label: "C", word: "symbol", stress: "1st", syllables: "SYM-bol" },
+          { label: "D", word: "relic",  stress: "1st", syllables: "REL-ic" }
+        ],
+        answer: "A",
+        explanation: "A. unite (động từ 2 âm tiết) nhấn âm tiết thứ 2 (/juˈnaɪt/), các danh từ B, C, D nhấn âm 1."
+      },
+      {
+        id: 4,
+        options: [
+          { label: "A", word: "Literature", stress: "1st", syllables: "LIT-er-a-ture" },
+          { label: "B", word: "cultural",   stress: "1st", syllables: "CUL-tur-al" },
+          { label: "C", word: "beautiful",  stress: "1st", syllables: "BEAU-ti-ful" },
+          { label: "D", word: "consider",   stress: "2nd", syllables: "con-SID-er" }
+        ],
+        answer: "D",
+        explanation: "D. consider nhấn âm tiết thứ 2 (/kənˈsɪdə(r)/), các từ A, B, C nhấn âm 1."
+      },
+      {
+        id: 5,
+        options: [
+          { label: "A", word: "Temple",   stress: "1st", syllables: "TEM-ple" },
+          { label: "B", word: "regard",   stress: "2nd", syllables: "re-GARD" },
+          { label: "C", word: "precious", stress: "1st", syllables: "PRE-cious" },
+          { label: "D", word: "centre",   stress: "1st", syllables: "CEN-tre" }
+        ],
+        answer: "B",
+        explanation: "B. regard nhấn âm tiết thứ 2 (/rɪˈɡɑːd/), các từ A, C, D nhấn âm 1."
+      }
+    ];
+
+    // =========================================================================
+    // 3. GAME STATE & AUDIO ENGINE (Web Speech API + Synthesized SFX)
+    // =========================================================================
+    let score = 0;
+    let streak = 0;
+    let sfxEnabled = true;
+    let currentInspectedWord = "soldier";
+
+    // Ex 1 State
+    let ex1Pool = [...EX1_WORDS];
+    let ex1SortedTch = [];
+    let ex1SortedDzh = [];
+    let ex1SelectedWord = null;
+
+    // Ex 2 & Ex 3 State
+    let ex2Answers = {};
+    let ex3Answers = {};
+
+    // Study Bank Filter
+    let studyFilter = "all";
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!sfxEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.22);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (type === "click") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {
+        // Ignore if audio context blocked
+      }
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById("sfx-icon").textContent = sfxEnabled ? "🔔" : "🔕";
+    }
+
+    function toggleTheoryTip() {
+      const drawer = document.getElementById("theory-tip-drawer");
+      const text = document.getElementById("theory-toggle-text");
+      const isHidden = drawer.classList.toggle("hidden");
+      text.textContent = isHidden ? "Mẹo phát âm chi tiết" : "Ẩn mẹo phát âm";
+    }
+
+    // Speech Synthesis (British English en-GB preferred)
+    let preferredVoice = null;
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      preferredVoice =
+        voices.find(v => v.lang === "en-GB" && v.name.includes("Google")) ||
+        voices.find(v => v.lang === "en-GB") ||
+        voices.find(v => v.lang.startsWith("en-")) ||
+        null;
+    }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakWord(word, rate = 1.0) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(word);
+      utter.lang = "en-GB";
+      if (preferredVoice) utter.voice = preferredVoice;
+      utter.rate = rate;
+      utter.pitch = 1.02;
+
+      const btn = document.getElementById("inspector-speak-btn");
+      btn.classList.add("speaking-pulse");
+      utter.onend = () => btn.classList.remove("speaking-pulse");
+      utter.onerror = () => btn.classList.remove("speaking-pulse");
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrentWord(rate = 1.0) {
+      speakWord(currentInspectedWord, rate);
+    }
+
+    // =========================================================================
+    // 4. LIVE WORD INSPECTOR (IPA + AUDIO + VIETNAMESE MEANING)
+    // =========================================================================
+    function formatUnderlinedWord(word, underlinePart) {
+      if (!underlinePart) return word;
+      const idx = word.toLowerCase().indexOf(underlinePart.toLowerCase());
+      if (idx === -1) return word;
+      const before = word.slice(0, idx);
+      const mid = word.slice(idx, idx + underlinePart.length);
+      const after = word.slice(idx + underlinePart.length);
+      return `${before}<span class="phoneme-underline">${mid}</span>${after}`;
+    }
+
+    function inspectWord(word, shouldSpeak = true, customUnderline = null) {
+      const info = getWordInfo(word);
+      const displayWord = info ? info.key : word.trim();
+      currentInspectedWord = displayWord;
+
+      const underlineTarget = customUnderline || (info ? info.underline : null);
+      document.getElementById("inspector-word").innerHTML = formatUnderlinedWord(displayWord, underlineTarget);
+
+      if (info) {
+        document.getElementById("inspector-ipa").textContent = info.ipa;
+        document.getElementById("inspector-vn").textContent = info.vn;
+
+        const tagEl = document.getElementById("inspector-sound-tag");
+        if (info.sound === "/tʃ/") {
+          tagEl.textContent = "/tʃ/ voiceless";
+          tagEl.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200";
+        } else if (info.sound === "/dʒ/") {
+          tagEl.textContent = "/dʒ/ voiced";
+          tagEl.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200";
+        } else {
+          tagEl.textContent = info.sound;
+          tagEl.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200";
+        }
+      } else {
+        document.getElementById("inspector-ipa").textContent = "/.../";
+        document.getElementById("inspector-vn").textContent = "Đang cập nhật";
+      }
+
+      if (shouldSpeak) {
+        speakWord(displayWord, 1.0);
+      }
+    }
+
+    // =========================================================================
+    // 5. HUD, NAVIGATION & CONFETTI CELEBRATION
+    // =========================================================================
+    function updateHud() {
+      document.getElementById("hud-score").textContent = score;
+      document.getElementById("hud-streak").textContent = streak;
+
+      const ex1Done = ex1SortedTch.length + ex1SortedDzh.length;
+      document.getElementById("badge-ex1").textContent = `${ex1Done}/${EX1_WORDS.length}`;
+
+      const ex2Correct = Object.values(ex2Answers).filter(a => a.isCorrect).length;
+      document.getElementById("badge-ex2").textContent = `${ex2Correct}/${EX2_QUESTIONS.length}`;
+
+      const ex3Correct = Object.values(ex3Answers).filter(a => a.isCorrect).length;
+      document.getElementById("badge-ex3").textContent = `${ex3Correct}/${EX3_QUESTIONS.length}`;
+    }
+
+    function switchTab(tabName) {
+      playTone("click");
+      const views = ["ex1", "ex2", "ex3", "study"];
+      views.forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== tabName);
+        const btn = document.getElementById(`tab-${v}`);
+        if (v === tabName) {
+          btn.className = "tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm transition shadow-sm bg-indigo-600 text-white";
+        } else {
+          btn.className = "tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200";
+        }
+      });
+
+      if (tabName === "study") renderStudyBank();
+    }
+
+    function launchConfetti() {
+      const colors = ["#4f46e5", "#10b981", "#f59e0b", "#ec4899", "#06b6d4"];
+      for (let i = 0; i < 45; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece rounded-sm";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = `${Math.random() * 0.6}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3400);
+      }
+    }
+
+    function showCelebration(title, body) {
+      launchConfetti();
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").textContent = body;
+      document.getElementById("celebration-modal").classList.remove("hidden");
+    }
+
+    function closeCelebrationModal() {
+      document.getElementById("celebration-modal").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 6. EXERCISE 1 LOGIC & RENDERING (/tʃ/ vs /dʒ/)
+    // =========================================================================
+    function updateEx1SelectedBanner(word) {
+      const labelEl = document.getElementById("ex1-selected-label");
+      if (!word) {
+        labelEl.textContent = "All 24 words sorted! 🎉";
+        return;
+      }
+      const info = getWordInfo(word);
+      labelEl.innerHTML = `<span class="text-indigo-600">${formatUnderlinedWord(word, info.underline)}</span> <span class="text-sm font-mono text-slate-500">${info.ipa}</span>`;
+    }
+
+    function selectEx1Word(word) {
+      ex1SelectedWord = word;
+      inspectWord(word, true);
+      updateEx1SelectedBanner(word);
+      renderEx1();
+    }
+
+    function handleDropEx1(event, targetColumn) {
+      event.preventDefault();
+      const word = event.dataTransfer.getData("text/plain");
+      if (word) {
+        ex1SelectedWord = word;
+        sortSelectedWord(targetColumn);
+      }
+    }
+
+    function sortSelectedWord(targetColumn) {
+      const feedbackEl = document.getElementById("ex1-feedback-msg");
+      if (!ex1SelectedWord) {
+        feedbackEl.textContent = "⚠️ Please click a word from the pool first!";
+        feedbackEl.className = "text-xs font-bold text-amber-600";
+        return;
+      }
+
+      const word = ex1SelectedWord;
+      const info = getWordInfo(word);
+      const correctSound = info.sound;
+
+      if (targetColumn === correctSound) {
+        playTone("correct");
+        score += 10 + Math.min(streak * 2, 10);
+        streak += 1;
+
+        ex1Pool = ex1Pool.filter(w => w !== word);
+        if (correctSound === "/tʃ/") {
+          ex1SortedTch.push(word);
+        } else {
+          ex1SortedDzh.push(word);
+        }
+
+        feedbackEl.textContent = `✅ Correct! "${word}" (${info.ipa}) is ${correctSound}`;
+        feedbackEl.className = "text-xs font-bold text-emerald-600";
+
+        ex1SelectedWord = ex1Pool.length > 0 ? ex1Pool[0] : null;
+        if (ex1SelectedWord) {
+          inspectWord(ex1SelectedWord, false);
+          updateEx1SelectedBanner(ex1SelectedWord);
+        } else {
+          updateEx1SelectedBanner(null);
+          showCelebration(
+            "Exercise 1 Mastered! 🌟",
+            `You sorted all 24 /tʃ/ and /dʒ/ words accurately! Current Score: ${score} pts.`
+          );
+        }
+      } else {
+        playTone("wrong");
+        streak = 0;
+        inspectWord(word, true);
+        feedbackEl.textContent = `❌ Oops! Listen closely: "${word}" (${info.ipa}) belongs in ${correctSound}.`;
+        feedbackEl.className = "text-xs font-bold text-rose-600";
+      }
+
+      updateHud();
+      renderEx1();
+    }
+
+    function autoSortHintEx1() {
+      if (ex1Pool.length === 0) return;
+      const word = ex1SelectedWord || ex1Pool[0];
+      ex1SelectedWord = word;
+      sortSelectedWord(getWordInfo(word).sound);
+    }
+
+    function resetEx1() {
+      playTone("click");
+      ex1Pool = [...EX1_WORDS];
+      ex1SortedTch = [];
+      ex1SortedDzh = [];
+      ex1SelectedWord = ex1Pool[0];
+      inspectWord(ex1SelectedWord, false);
+      updateEx1SelectedBanner(ex1SelectedWord);
+      document.getElementById("ex1-feedback-msg").textContent = "";
+      updateHud();
+      renderEx1();
+    }
+
+    function renderEx1() {
+      const poolEl = document.getElementById("ex1-word-pool");
+      poolEl.innerHTML = "";
+
+      ex1Pool.forEach(word => {
+        const isSelected = word === ex1SelectedWord;
+        const info = getWordInfo(word);
+        const btn = document.createElement("button");
+        btn.draggable = true;
+        btn.ondragstart = (e) => {
+          e.dataTransfer.setData("text/plain", word);
+          selectEx1Word(word);
+        };
+        btn.onclick = () => selectEx1Word(word);
+        btn.className = isSelected
+          ? "card-pop px-3.5 py-2 rounded-xl font-bold text-sm bg-indigo-600 text-white shadow-md ring-2 ring-indigo-300 flex items-center gap-1.5"
+          : "card-pop px-3.5 py-2 rounded-xl font-semibold text-sm bg-white hover:bg-indigo-50 text-slate-800 border border-slate-200 shadow-xs flex items-center gap-1.5";
+
+        // Highlight underlined letters cleanly
+        const formatted = isSelected
+          ? word
+          : formatUnderlinedWord(word, info.underline);
+
+        btn.innerHTML = `<span>${formatted}</span><span class="text-xs opacity-75">🔊</span>`;
+        poolEl.appendChild(btn);
+      });
+
+      // Render /tʃ/ bucket
+      const tchList = document.getElementById("list-tch");
+      tchList.innerHTML = "";
+      ex1SortedTch.forEach(word => {
+        const info = getWordInfo(word);
+        const chip = document.createElement("button");
+        chip.onclick = (e) => {
+          e.stopPropagation();
+          inspectWord(word, true);
+        };
+        chip.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 flex items-center gap-1.5 transition";
+        chip.innerHTML = `<span>${formatUnderlinedWord(word, info.underline)}</span><span class="font-mono text-[11px] text-amber-700">${info.ipa}</span>`;
+        tchList.appendChild(chip);
+      });
+
+      // Render /dʒ/ bucket
+      const dzhList = document.getElementById("list-dzh");
+      dzhList.innerHTML = "";
+      ex1SortedDzh.forEach(word => {
+        const info = getWordInfo(word);
+        const chip = document.createElement("button");
+        chip.onclick = (e) => {
+          e.stopPropagation();
+          inspectWord(word, true);
+        };
+        chip.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 flex items-center gap-1.5 transition";
+        chip.innerHTML = `<span>${formatUnderlinedWord(word, info.underline)}</span><span class="font-mono text-[11px] text-emerald-700">${info.ipa}</span>`;
+        dzhList.appendChild(chip);
+      });
+
+      const done = ex1SortedTch.length + ex1SortedDzh.length;
+      const total = EX1_WORDS.length;
+      document.getElementById("ex1-remaining-count").textContent = ex1Pool.length;
+      document.getElementById("count-tch").textContent = `${ex1SortedTch.length} / 12`;
+      document.getElementById("count-dzh").textContent = `${ex1SortedDzh.length} / 12`;
+      document.getElementById("ex1-progress-bar").style.width = `${Math.round((done / total) * 100)}%`;
+    }
+
+    // =========================================================================
+    // 7. EXERCISE 2 LOGIC & RENDERING (ODD ONE OUT - 15 QUESTIONS)
+    // =========================================================================
+    function answerEx2(qId, chosenLabel) {
+      const q = EX2_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      const opt = q.options.find(o => o.label === chosenLabel);
+      inspectWord(opt.word, true, opt.part);
+
+      const isCorrect = chosenLabel === q.answer;
+      const alreadyAnswered = Boolean(ex2Answers[qId]);
+      ex2Answers[qId] = { chosen: chosenLabel, isCorrect };
+
+      if (!alreadyAnswered) {
+        if (isCorrect) {
+          playTone("correct");
+          score += 15 + Math.min(streak * 2, 10);
+          streak += 1;
+        } else {
+          playTone("wrong");
+          streak = 0;
+        }
+      } else {
+        playTone(isCorrect ? "correct" : "wrong");
+      }
+
+      updateHud();
+      renderEx2();
+
+      const totalCorrect = Object.values(ex2Answers).filter(a => a.isCorrect).length;
+      if (totalCorrect === EX2_QUESTIONS.length && !alreadyAnswered) {
+        showCelebration(
+          "Exercise 2 Complete! 🎯",
+          `Fantastic! You solved all 15 Odd One Out questions! Total Score: ${score} pts.`
+        );
+      }
+    }
+
+    function resetEx2() {
+      playTone("click");
+      ex2Answers = {};
+      updateHud();
+      renderEx2();
+    }
+
+    function renderEx2() {
+      const container = document.getElementById("ex2-questions-container");
+      container.innerHTML = "";
+
+      EX2_QUESTIONS.forEach(q => {
+        const userAns = ex2Answers[q.id];
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-2xl border border-slate-200 bg-slate-50/70";
+
+        let optionsHtml = q.options.map(opt => {
+          const isChosen = userAns && userAns.chosen === opt.label;
+          const isRightOption = opt.label === q.answer;
+
+          let btnBorder = "border-slate-200 bg-white hover:border-indigo-300";
+          let statusBadge = "";
+
+          if (userAns) {
+            if (isChosen && userAns.isCorrect) {
+              btnBorder = "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200";
+              statusBadge = `<span class="text-xs font-bold text-emerald-700">✅ Correct</span>`;
+            } else if (isChosen && !userAns.isCorrect) {
+              btnBorder = "border-rose-500 bg-rose-50 ring-2 ring-rose-200";
+              statusBadge = `<span class="text-xs font-bold text-rose-700">❌ Try again</span>`;
+            } else if (userAns.isCorrect && isRightOption) {
+              btnBorder = "border-emerald-300 bg-emerald-50/60";
+            }
+          }
+
+          return `
+            <div class="rounded-2xl border-2 ${btnBorder} p-2.5 transition flex flex-col justify-between gap-2">
+              <button type="button" onclick="inspectWord('${opt.word}', true, '${opt.part}')"
+                class="w-full text-left flex items-center justify-between gap-1.5 group">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-700 font-bold text-xs flex items-center justify-center">
+                    ${opt.label}
+                  </span>
+                  <span class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600">
+                    ${formatUnderlinedWord(opt.word, opt.part)}
+                  </span>
+                </div>
+                <span class="text-xs px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-semibold group-hover:bg-indigo-100" title="Listen & Check IPA + Meaning">
+                  🔊 IPA
+                </span>
+              </button>
+
+              <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                <span class="font-mono text-xs ${userAns ? 'text-slate-600 font-bold' : 'text-slate-400'}">
+                  ${userAns ? opt.ipa : 'Click word to listen'}
+                </span>
+                ${statusBadge || `
+                  <button type="button" onclick="answerEx2(${q.id}, '${opt.label}')"
+                    class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs transition">
+                    Choose ${opt.label}
+                  </button>
+                `}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="font-game font-bold text-sm sm:text-base text-slate-800">
+              Question ${q.id}. Which underlined part is pronounced differently?
+            </span>
+            ${userAns ? (userAns.isCorrect
+              ? '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">+15 pts</span>'
+              : '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">Incorrect</span>') : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            ${optionsHtml}
+          </div>
+          ${userAns ? `
+            <div class="mt-3 p-2.5 rounded-xl text-xs sm:text-sm font-medium ${userAns.isCorrect ? 'bg-emerald-100/80 text-emerald-900' : 'bg-amber-100/80 text-amber-900'}">
+              💡 <strong>Giải thích:</strong> ${q.explanation}
+            </div>
+          ` : ''}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 8. EXERCISE 3 LOGIC & RENDERING (WORD STRESS - 5 QUESTIONS)
+    // =========================================================================
+    function answerEx3(qId, chosenLabel) {
+      const q = EX3_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      const opt = q.options.find(o => o.label === chosenLabel);
+      inspectWord(opt.word, true);
+
+      const isCorrect = chosenLabel === q.answer;
+      const alreadyAnswered = Boolean(ex3Answers[qId]);
+      ex3Answers[qId] = { chosen: chosenLabel, isCorrect };
+
+      if (!alreadyAnswered) {
+        if (isCorrect) {
+          playTone("correct");
+          score += 20;
+          streak += 1;
+        } else {
+          playTone("wrong");
+          streak = 0;
+        }
+      } else {
+        playTone(isCorrect ? "correct" : "wrong");
+      }
+
+      updateHud();
+      renderEx3();
+
+      const totalCorrect = Object.values(ex3Answers).filter(a => a.isCorrect).length;
+      if (totalCorrect === EX3_QUESTIONS.length && !alreadyAnswered) {
+        showCelebration(
+          "All Exercises Completed! 🏆",
+          `Incredible! You mastered /tʃ/ vs /dʒ/ AND Word Stress! Final Score: ${score} pts.`
+        );
+      }
+    }
+
+    function resetEx3() {
+      playTone("click");
+      ex3Answers = {};
+      updateHud();
+      renderEx3();
+    }
+
+    function renderEx3() {
+      const container = document.getElementById("ex3-questions-container");
+      container.innerHTML = "";
+
+      EX3_QUESTIONS.forEach(q => {
+        const userAns = ex3Answers[q.id];
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-2xl border border-slate-200 bg-slate-50/70";
+
+        const optionsHtml = q.options.map(opt => {
+          const isChosen = userAns && userAns.chosen === opt.label;
+          const isRightOption = opt.label === q.answer;
+          const info = getWordInfo(opt.word);
+
+          let btnBorder = "border-slate-200 bg-white hover:border-indigo-300";
+          if (userAns) {
+            if (isChosen && userAns.isCorrect) btnBorder = "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200";
+            else if (isChosen && !userAns.isCorrect) btnBorder = "border-rose-500 bg-rose-50 ring-2 ring-rose-200";
+            else if (userAns.isCorrect && isRightOption) btnBorder = "border-emerald-300 bg-emerald-50/60";
+          }
+
+          return `
+            <div class="rounded-2xl border-2 ${btnBorder} p-2.5 transition flex flex-col justify-between gap-2">
+              <button type="button" onclick="inspectWord('${opt.word}', true)"
+                class="w-full text-left flex items-center justify-between gap-1.5 group">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-700 font-bold text-xs flex items-center justify-center">
+                    ${opt.label}
+                  </span>
+                  <span class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600">
+                    ${opt.word}
+                  </span>
+                </div>
+                <span class="text-xs px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-semibold group-hover:bg-indigo-100">
+                  🔊 IPA
+                </span>
+              </button>
+
+              <div class="flex items-center justify-between pt-1 border-t border-slate-100 gap-1">
+                <span class="text-xs truncate ${userAns ? 'font-bold text-indigo-700' : 'text-slate-500'}">
+                  ${userAns ? `${opt.syllables} (${opt.stress})` : info.vn}
+                </span>
+                <button type="button" onclick="answerEx3(${q.id}, '${opt.label}')"
+                  class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shrink-0 transition">
+                  Choose ${opt.label}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="font-game font-bold text-sm sm:text-base text-slate-800">
+              Question ${q.id}. Choose the word which has a different stress pattern:
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            ${optionsHtml}
+          </div>
+          ${userAns ? `
+            <div class="mt-3 p-2.5 rounded-xl text-xs sm:text-sm font-medium ${userAns.isCorrect ? 'bg-emerald-100/80 text-emerald-900' : 'bg-amber-100/80 text-amber-900'}">
+              💡 <strong>Giải thích:</strong> ${q.explanation}
+            </div>
+          ` : ''}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 9. STUDY DICTIONARY BANK (ALL WORDS CLICKABLE FOR IPA + SOUND + VN)
+    // =========================================================================
+    function setStudyFilter(filterVal) {
+      studyFilter = filterVal;
+      ["all", "/tʃ/", "/dʒ/", "other"].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (!btn) return;
+        if (f === filterVal) {
+          btn.className = "study-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs";
+        } else {
+          btn.className = "study-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700";
+        }
+      });
+      renderStudyBank();
+    }
+
+    function renderStudyBank() {
+      const grid = document.getElementById("study-grid");
+      const query = (document.getElementById("study-search").value || "").toLowerCase().trim();
+      grid.innerHTML = "";
+
+      const entries = Object.entries(WORD_DICT).filter(([word, info]) => {
+        const matchesQuery = !query || word.toLowerCase().includes(query) || info.vn.toLowerCase().includes(query) || info.ipa.includes(query);
+        if (!matchesQuery) return false;
+        if (studyFilter === "all") return true;
+        if (studyFilter === "/tʃ/") return info.sound === "/tʃ/";
+        if (studyFilter === "/dʒ/") return info.sound === "/dʒ/";
+        return info.sound !== "/tʃ/" && info.sound !== "/dʒ/";
+      });
+
+      entries.forEach(([word, info]) => {
+        const badgeColor = info.sound === "/tʃ/"
+          ? "bg-amber-100 text-amber-800"
+          : info.sound === "/dʒ/"
+            ? "bg-emerald-100 text-emerald-800"
+            : "bg-indigo-100 text-indigo-800";
+
+        const item = document.createElement("button");
+        item.onclick = () => inspectWord(word, true);
+        item.className = "card-pop text-left p-3.5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-indigo-300 shadow-xs transition flex items-center justify-between gap-2";
+        item.innerHTML = `
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-base text-slate-900">${formatUnderlinedWord(word, info.underline)}</span>
+              <span class="font-mono text-xs font-semibold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md">${info.ipa}</span>
+            </div>
+            <div class="text-xs sm:text-sm text-rose-600 font-medium mt-1">${info.vn}</div>
+          </div>
+          <div class="flex flex-col items-end gap-1.5 shrink-0">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeColor}">${info.sound}</span>
+            <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-sm">🔊</span>
+          </div>
+        `;
+        grid.appendChild(item);
+      });
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    window.onload = function () {
+      ex1SelectedWord = ex1Pool[0];
+      inspectWord(ex1SelectedWord, false);
+      updateEx1SelectedBanner(ex1SelectedWord);
+
+      updateHud();
+      renderEx1();
+      renderEx2();
+      renderEx3();
+      renderStudyBank();
+    };
+  </script>
+</body>
+</html>
